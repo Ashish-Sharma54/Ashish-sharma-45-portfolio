@@ -1,9 +1,54 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowDown, Mail, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 import { siteConfig } from "@/data/portfolio";
+
+const ROLES = [
+  "AI & ML Engineer",
+  "IoT Developer",
+  "Full-Stack Developer",
+  "FPGA & ML Hardware Designer",
+  "Open-Source Contributor",
+];
+
+function useTypewriter(words: string[]) {
+  const [index, setIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const word = words[index % words.length];
+    if (!deleting && subIndex === word.length) {
+      const t = setTimeout(() => setDeleting(true), 1800);
+      return () => clearTimeout(t);
+    }
+    if (deleting && subIndex === 0) {
+      setDeleting(false);
+      setIndex((i) => (i + 1) % words.length);
+      return;
+    }
+    const t = setTimeout(
+      () => setSubIndex((s) => s + (deleting ? -1 : 1)),
+      deleting ? 40 : 90
+    );
+    return () => clearTimeout(t);
+  }, [subIndex, deleting, index, words]);
+
+  return words[index % words.length].substring(0, subIndex);
+}
+
+function Typewriter() {
+  const text = useTypewriter(ROLES);
+  return (
+    <span className="gradient-text">
+      {text}
+      <span className="animate-pulse">|</span>
+    </span>
+  );
+}
 
 export default function Hero() {
   return (
@@ -39,6 +84,15 @@ export default function Hero() {
           <span className="gradient-text">{siteConfig.name}</span>
         </motion.h1>
 
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.18 }}
+          className="mb-5 text-xl font-semibold tracking-tight sm:text-2xl"
+        >
+          <Typewriter />
+        </motion.h2>
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +105,28 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.34 }}
+          className="mb-10 flex flex-wrap items-center justify-center gap-3"
+        >
+          {[
+            "🎓 NIT Rourkela",
+            "🤖 DRDO ML Hardware",
+            "🧠 AI/ML & IoT",
+            "☁️ Cloud & DevOps",
+          ].map((badge) => (
+            <span
+              key={badge}
+              className="rounded-full border border-border bg-card/60 px-4 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm"
+            >
+              {badge}
+            </span>
+          ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className="flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <a
@@ -73,7 +148,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.55 }}
           className="mt-12 flex items-center justify-center gap-5"
         >
           <a

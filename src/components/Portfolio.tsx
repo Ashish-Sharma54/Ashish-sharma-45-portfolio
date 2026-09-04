@@ -7,7 +7,7 @@ import { GithubIcon } from "./Icons";
 import AnimatedSection from "./AnimatedSection";
 import { projects } from "@/data/portfolio";
 
-const categories = ["All", "Featured"];
+const categories = ["All", "Featured", "AI", "IoT", "Defense", "Full-Stack"];
 
 function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
   return (
@@ -32,6 +32,9 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
         >
           <div className="relative aspect-video overflow-hidden bg-muted">
             <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-blue-500/20 transition-opacity group-hover:opacity-0" />
+            <div className="absolute left-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+              {project.domain}
+            </div>
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="text-sm font-medium text-muted-foreground">
                 {project.title}
@@ -95,7 +98,9 @@ export default function Portfolio() {
   const filtered =
     filter === "Featured"
       ? projects.filter((p) => p.featured)
-      : projects;
+      : filter === "All"
+      ? projects
+      : projects.filter((p) => p.domain === filter);
 
   return (
     <section id="portfolio" className="px-6 py-32">

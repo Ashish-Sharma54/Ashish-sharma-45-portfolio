@@ -93,6 +93,46 @@ export default function About() {
             ))}
           </div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-16 overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8"
+        >
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <div className="relative flex h-3 w-3 shrink-0 mt-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
+              </div>
+              <div>
+                <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                  Currently building
+                </p>
+                <h3 className="mb-2 text-xl font-bold sm:text-2xl">
+                  Production-grade <span className="gradient-text">AI/ML</span> systems
+                </h3>
+                <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  Expanding into advanced NLP models, real-time IoT pipelines, and
+                  hardware-accelerated ML. Always pushing the bound of what&apos;s
+                  possible — from embedded sensors to cloud-scale inference.
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 gap-3">
+              {["NLP", "Real-time IoT", "Cloud AI"].map((c) => (
+                <span
+                  key={c}
+                  className="rounded-full border border-border px-4 py-1.5 text-xs font-medium text-muted-foreground"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
