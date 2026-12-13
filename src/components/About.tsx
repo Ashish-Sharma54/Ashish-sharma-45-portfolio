@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
 import { useCountUp } from "./useCountUp";
 
-function StatCard({ value, label, suffix = "" }: { value: number; label: string; suffix?: string }) {
+function StatCard({ value, label, suffix = "", desc }: { value: number; label: string; suffix?: string; desc?: string }) {
   const { count, ref } = useCountUp(value);
   return (
     <motion.div
@@ -21,22 +21,29 @@ function StatCard({ value, label, suffix = "" }: { value: number; label: string;
         {count}{suffix}
       </p>
       <p className="relative mt-1 text-sm text-muted-foreground">{label}</p>
+      {desc ? (
+        <p className="relative mt-1 text-xs text-muted-foreground/70">{desc}</p>
+      ) : null}
     </motion.div>
   );
 }
 
 export default function About() {
   const stats = [
-    { value: 4, suffix: "+", label: "Years of Experience" },
-    { value: 31, suffix: "+", label: "Projects Shipped" },
-    { value: 9, suffix: "", label: "GitHub Stars" },
-    { value: 6, suffix: "+", label: "Domains Explored" },
+    {
+      value: 6,
+      suffix: "+",
+      label: "Domains Explored",
+      desc: "Energy · Manufacturing · Defense · IoT · Enterprise AI · Healthcare",
+    },
+    { value: 30, suffix: "+", label: "End-to-End Projects Delivered" },
+    { value: 4, suffix: "+", label: "Years of Cross-Functional Execution" },
   ];
 
   const paragraphs = [
-    "I'm an AI/ML engineer and IoT developer with a deep passion for building intelligent systems that solve real-world problems. From deploying SVM classifiers on FPGAs for DRDO to designing solar-powered smart dustbin networks — I work at the intersection of hardware, software, and intelligence.",
-    "My journey spans AI/ML (deep learning, NLP, computer vision), IoT (ESP32, LoRaWAN, sensor networks), full-stack development (FastAPI, Next.js, Docker), and hardware acceleration (FPGA, Verilog). I believe great technology should be purposeful and impactful.",
-    "Currently exploring advanced NLP models, real-time IoT applications, and optimization techniques in ML/DL. When I'm not coding, I'm reading research papers or contributing to open-source projects that push the boundaries of what's possible.",
+    "I'm a Business Analyst and project-driven technologist who translates operational bottlenecks into scalable, measurable solutions. I work at the intersection of business and technology — turning messy processes into clear requirements, dashboards, and systems that teams actually use.",
+    "My experience includes executing end-to-end process mapping across Distribution Franchisee and Transformer Manufacturing divisions, building leadership dashboards, and delivering defense-grade systems in collaboration with DRDO. I connect day-to-day operations with data-driven decision-making.",
+    "Backed by a strong technical foundation in AI, data analytics, and IoT, I bridge the gap between stakeholders and engineering — spanning domains like Energy, Manufacturing, Defense, IoT, Enterprise AI, and Healthcare.",
   ];
 
   return (
@@ -88,7 +95,7 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
-                <StatCard value={stat.value} label={stat.label} suffix={stat.suffix} />
+                <StatCard value={stat.value} label={stat.label} suffix={stat.suffix} desc={stat.desc} />
               </motion.div>
             ))}
           </div>
@@ -109,20 +116,21 @@ export default function About() {
               </div>
               <div>
                 <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                  Currently building
+                  Currently driving
                 </p>
                 <h3 className="mb-2 text-xl font-bold sm:text-2xl">
-                  Production-grade <span className="gradient-text">AI/ML</span> systems
+                  Enterprise <span className="gradient-text">process & AI</span> integration
                 </h3>
                 <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  Expanding into advanced NLP models, real-time IoT pipelines, and
-                  hardware-accelerated ML. Always pushing the bound of what&apos;s
-                  possible — from embedded sensors to cloud-scale inference.
+                  Mapping processes across Distribution Franchisee and Transformer
+                  Manufacturing divisions, defining requirements for AI agent
+                  integration, and building leadership dashboards that turn
+                  operational data into clear decisions.
                 </p>
               </div>
             </div>
             <div className="flex shrink-0 gap-3">
-              {["NLP", "Real-time IoT", "Cloud AI"].map((c) => (
+              {["Process Mapping", "Business Analysis", "AI Agents"].map((c) => (
                 <span
                   key={c}
                   className="rounded-full border border-border px-4 py-1.5 text-xs font-medium text-muted-foreground"

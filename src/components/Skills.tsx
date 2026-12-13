@@ -68,7 +68,7 @@ export default function Skills() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl"
           >
-            My <span className="gradient-text">tech stack</span>
+            Core <span className="gradient-text">competencies</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -77,7 +77,8 @@ export default function Skills() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mb-16 max-w-lg text-muted-foreground"
           >
-            Technologies I use to build intelligent systems, from hardware to cloud.
+            A blend of business analysis, data intelligence, automation, and
+            operational systems thinking.
           </motion.p>
         </AnimatedSection>
 

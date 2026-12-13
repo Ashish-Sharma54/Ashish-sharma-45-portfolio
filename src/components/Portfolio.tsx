@@ -113,7 +113,8 @@ export default function Portfolio() {
             Selected <span className="gradient-text">projects</span>
           </h2>
           <p className="mb-12 max-w-lg text-muted-foreground">
-            31 open-source projects spanning AI/ML, IoT, defense systems, and full-stack apps.
+            Selected projects across enterprise analytics, AI automation, IoT, and
+            defense — focused on measurable operational impact.
           </p>
         </AnimatedSection>
 

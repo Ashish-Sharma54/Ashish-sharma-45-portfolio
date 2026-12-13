@@ -43,9 +43,27 @@ function TimelineItem({ exp, index }: { exp: typeof experience[0]; index: number
           <p className="mb-3 text-sm font-medium text-muted-foreground">
             {exp.company}
           </p>
-          <p className="mb-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            {exp.description}
-          </p>
+          {exp.highlights && exp.highlights.length > 0 ? (
+            <ul className="mb-4 max-w-xl space-y-2">
+              {exp.highlights.map((highlight, h) => (
+                <motion.li
+                  key={highlight}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.15 + 0.3 + h * 0.06 }}
+                  className="flex gap-2 text-sm leading-relaxed text-muted-foreground"
+                >
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-purple-500 to-blue-500" />
+                  {highlight}
+                </motion.li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mb-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              {exp.description}
+            </p>
+          )}
           <div className="flex flex-wrap gap-1.5">
             {exp.technologies.map((tech, i) => (
               <motion.span

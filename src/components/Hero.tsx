@@ -7,11 +7,11 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 import { siteConfig } from "@/data/portfolio";
 
 const ROLES = [
-  "AI & ML Engineer",
-  "IoT Developer",
-  "Full-Stack Developer",
-  "FPGA & ML Hardware Designer",
-  "Open-Source Contributor",
+  "Business Analyst",
+  "Project Manager",
+  "Product & Process Specialist",
+  "Data-Driven Strategist",
+  "AI & Analytics Technologist",
 ];
 
 function useTypewriter(words: string[]) {
@@ -52,7 +52,7 @@ function Typewriter() {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-24">
       {/* Background grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e5e5_1px,transparent_1px),linear-gradient(to_bottom,#e5e5e5_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-30 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] dark:bg-[linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)]" />
 
@@ -61,24 +61,11 @@ export default function Hero() {
       <div className="absolute bottom-1/4 right-1/4 h-96 w-96 animate-pulse-glow rounded-full bg-gradient-to-r from-blue-500/20 to-emerald-500/20 blur-3xl" style={{ animationDelay: "2s" }} />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm text-muted-foreground"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          Available for new projects
-        </motion.div>
-
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-6 text-5xl font-bold tracking-tight sm:text-7xl lg:text-8xl"
+          className="mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
         >
           Hi, I&apos;m{" "}
           <span className="gradient-text">{siteConfig.name}</span>
@@ -110,9 +97,9 @@ export default function Hero() {
         >
           {[
             "🎓 NIT Rourkela",
-            "🤖 DRDO ML Hardware",
-            "🧠 AI/ML & IoT",
-            "☁️ Cloud & DevOps",
+            "📊 Business Analysis",
+            "⚙️ Process & Project Execution",
+            "🤖 AI, Data & IoT",
           ].map((badge) => (
             <span
               key={badge}
@@ -133,7 +120,7 @@ export default function Hero() {
             href="#contact"
             className="group relative rounded-full bg-foreground px-8 py-3.5 font-medium text-background transition-all hover:opacity-90 active:scale-95"
           >
-            <span className="relative z-10">Hire Me</span>
+            <span className="relative z-10">Let&apos;s Connect</span>
           </a>
           <a
             href={siteConfig.resumeUrl}

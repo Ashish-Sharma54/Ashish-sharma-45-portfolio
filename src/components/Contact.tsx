@@ -157,8 +157,8 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mb-16 max-w-lg text-muted-foreground"
           >
-            Have a project in mind or just want to chat? I&apos;d love to hear from
-            you.
+            Have a role, process challenge, or opportunity in mind? I&apos;d love to
+            hear from you.
           </motion.p>
         </AnimatedSection>
 

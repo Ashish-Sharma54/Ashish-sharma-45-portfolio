@@ -1,21 +1,21 @@
 "use client";
 
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
-import { Code2, Brain, Cloud, Cpu, CircuitBoard, BarChart3 } from "lucide-react";
+import { Workflow, BarChart3, Bot, Target, Cpu, TrendingUp } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 import { services } from "@/data/portfolio";
 
 const iconMap: Record<string, React.ElementType> = {
-  Code2,
-  Brain,
-  Cloud,
-  Cpu,
-  CircuitBoard,
+  Workflow,
   BarChart3,
+  Bot,
+  Target,
+  Cpu,
+  TrendingUp,
 };
 
 function ServiceCard({ service, index }: { service: typeof services[0]; index: number }) {
-  const Icon = iconMap[service.icon] || Code2;
+  const Icon = iconMap[service.icon] || BarChart3;
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -93,8 +93,8 @@ export default function Services() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mb-16 max-w-lg text-muted-foreground"
           >
-            End-to-end solutions from concept to deployment. I help bring
-            intelligent ideas to life across AI, IoT, and full-stack development.
+            Bridging business strategy and execution — from process analysis and
+            reporting to intelligent, data-driven systems.
           </motion.p>
         </AnimatedSection>
 

@@ -83,7 +83,7 @@ export default function Navbar() {
               href="#contact"
               className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-all hover:opacity-80 active:scale-95"
             >
-              Hire Me
+              Let&apos;s Connect
             </a>
           </div>
 
@@ -150,7 +150,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="rounded-full bg-foreground px-8 py-3 font-medium text-background"
                 >
-                  Hire Me
+                  Let&apos;s Connect
                 </a>
               </div>
             </div>
