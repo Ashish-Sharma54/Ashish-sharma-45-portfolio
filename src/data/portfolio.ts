@@ -4,7 +4,7 @@ export const siteConfig = {
   title: "Business Analyst & Project Manager | AI, Data Analytics & IoT",
   description:
     "Bridging business strategy with technology through data analytics, process automation, and intelligent systems. Focused on solving real-world operational challenges and driving measurable business outcomes.",
-  url: "https://portfolio-pied-alpha-87.vercel.app",
+  url: "https://ashish-sharma.vercel.app",
   email: "ashish051012@gmail.com",
   github: "https://github.com/Ashish-Sharma54",
   linkedin: "https://www.linkedin.com/in/ashish-sharma-796844255",

@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://portfolio-pied-alpha-87.vercel.app";
+const siteUrl = "https://ashish-sharma.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
